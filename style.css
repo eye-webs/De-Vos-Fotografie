@@ -12,3 +12,41 @@
 @media(max-width:1000px){.wrap,.nav{width:calc(100% - 64px)}.nav{gap:20px}.brand{flex-basis:190px;width:190px}.menu{gap:19px}.hero-grid{gap:30px}.hero-copy h1{font-size:clamp(3rem,6.2vw,4.7rem)}.hero-grid{min-height:340px}.hero{padding:35px 0}.offer-grid{gap:18px}.offer-copy{padding:18px}.about-grid{gap:38px}.footer-main{flex-wrap:wrap}}
 @media(max-width:760px){.wrap,.nav{width:calc(100% - 36px)}.nav{min-height:82px;position:relative}.brand{flex-basis:170px;width:170px}.menu-toggle{display:block;border:1px solid #b5cecb;background:transparent;color:white;font-size:15px;padding:8px 14px;cursor:pointer;border-radius:2px}.menu{display:none;position:absolute;z-index:10;left:-18px;right:-18px;top:82px;background:var(--petrol);padding:10px 24px 24px;box-shadow:0 7px 12px #01272d44;align-items:stretch;gap:2px}.menu.open{display:flex;flex-direction:column}.menu a{padding:13px 10px}.menu a.nav-contact{padding:11px;margin-top:7px}.menu a[aria-current=page]:not(.nav-contact)::after{left:10px;right:auto;width:32px}.hero{padding:24px 0 40px}.hero-grid{grid-template-columns:1fr;gap:24px;min-height:0}.hero-copy{padding:5px 4px 0}.eyebrow{margin-bottom:10px}.hero-copy h1{font-size:clamp(3.45rem,11vw,5rem);margin-bottom:14px}.hero-copy .lead{font-size:1.1rem}.actions{gap:14px;margin-top:20px}.hero-visuals{gap:13px;max-width:480px;margin:auto;width:100%}.hero-0{transform:none}.hero-1{transform:translateY(15px)}.intro-strip{padding:20px 0}.intro-strip p{font-size:15px}.offers{padding:35px 0}.section-heading{margin-bottom:20px}.offer-grid{grid-template-columns:1fr;gap:17px}.offer-card{display:grid;grid-template-columns:41% 1fr}.offer-photo{aspect-ratio:auto;align-self:stretch}.offer-photo .crop{min-width:100%}.offer-copy{padding:17px 14px}.offer-copy h3{font-size:1.8rem}.offer-copy p{font-size:15px;line-height:1.5}.offer-copy .arrow{margin-top:9px}.price-card{display:flex}.price-card .offer-photo{aspect-ratio:1.36}.price-card .offer-copy{padding:21px}.about-preview,.about-page{padding:32px 0}.about-grid{grid-template-columns:1fr;gap:23px}.about-photo{max-width:450px;margin:auto;width:100%;aspect-ratio:1.25}.about-copy{padding:0 4px}.about-copy h2{margin-bottom:10px}.page-heading{padding:35px 0}.page-heading h1{font-size:clamp(2.8rem,10vw,3.8rem)}.page-heading .lead{font-size:1.1rem}.gallery{padding:23px 0 33px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filters{gap:7px;margin-bottom:18px}.filter{font-size:14px;padding:7px 12px}.contact-section{padding:30px 0}.contact-grid{grid-template-columns:1fr;gap:24px}.contact-form{padding:20px}.callout{padding:30px 0}.callout-inner{flex-direction:column;align-items:flex-start;gap:18px}.flower{opacity:.17}.footer-main{flex-direction:column;align-items:flex-start;gap:14px}.footer-main .brand{flex:auto;width:159px}.footer-links{gap:10px 16px}.footer-bottom{flex-direction:column;gap:5px}.lightbox{padding:12px}.lightbox-row{gap:5px}.lb-arrow{padding:4px 8px}.story{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Fijne bloemornamenten: een uitsnede van Adinda's eigen visitekaartje. */
+.hero-copy .eyebrow::before,
+.page-heading h1::before,
+.section-heading h2::before,
+.about-copy h2::before{
+  content:"";
+  display:block;
+  width:58px;
+  aspect-ratio:450/426;
+  flex:none;
+  background-image:url('images/visitekaartje.webp');
+  background-size:341.333% 238.498%;
+  background-position:11.05% 21.356%;
+  background-repeat:no-repeat;
+  filter:grayscale(1) invert(1) contrast(2.6);
+  mix-blend-mode:multiply;
+  clip-path:polygon(0 0,100% 0,100% 35%,60% 39%,43% 48%,35% 65%,40% 100%,0 100%);
+  opacity:.83;
+}
+.hero-copy .eyebrow{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:13px;
+}
+.hero-copy .eyebrow::before{width:76px}
+.page-heading h1::before{width:68px;margin:0 auto 12px}
+.section-heading h2::before{width:57px;margin:0 auto 8px}
+.about-copy h2::before{width:48px;margin:0 0 7px}
+.callout .flower{opacity:.42}
+@media(max-width:760px){
+  .hero-copy .eyebrow{gap:10px;margin-bottom:8px}
+  .hero-copy .eyebrow::before{width:47px}
+  .page-heading h1::before{width:51px;margin-bottom:9px}
+  .section-heading h2::before,.about-copy h2::before{width:39px}
+  .callout .flower{opacity:.25}
+}
