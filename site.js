@@ -27,19 +27,18 @@ const logo=C=>{const a=link('home','','brand');a.setAttribute('aria-label',C.naa
  else a.append(crop('images/visitekaartje.webp','325,340,845,345,1536,1016',C.naam,'logo-crop'));
  return a
 };
-const flower=()=>{let f=crop('images/visitekaartje.webp','105,116,467,444,1536,1016','','flower');f.setAttribute('aria-hidden','true');return f};
 const sectionHead=(title,body)=>add(q('div','section-heading'),q('h2','',title),body?q('p','',body):null);
 const instagram=C=>C.prototype?q('span','insta-link','Instagram (voorbeeld)'):C.instagram&&/^https?:\/\//i.test(C.instagram)?Object.assign(q('a','insta-link','Instagram ↗'),{href:C.instagram,target:'_blank',rel:'noopener noreferrer'}):null;
 function header(C,page){
  const nav=q('nav','nav');nav.setAttribute('aria-label','Hoofdnavigatie');
  const menu=q('div','menu');menu.id='menu';
- C.paginas.forEach(p=>{const a=link(p.slug,p.menu,p.slug==='contact'?'nav-contact':'');if(p===page)a.setAttribute('aria-current','page');menu.append(a)});
+ C.paginas.forEach(p=>{const a=link(p.slug,p.menu);if(p===page)a.setAttribute('aria-current','page');menu.append(a)});
  const b=q('button','menu-toggle','Menu');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','menu');
  const toggle=open=>{menu.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Sluiten':'Menu'};
  b.addEventListener('click',()=>toggle(!menu.classList.contains('open')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){toggle(false);b.focus()}});
  document.querySelector('#site-header').replaceChildren(add(nav,logo(C),b,menu));
 }
-function pageIntro(page){return sec('page-heading',wrap(q('h1','',page.titel),q('p','lead',page.intro)))}
+function pageIntro(C,page){return sec('page-heading',wrap(add(q('div','heading-content'),q('p','eyebrow',C.merkregel),q('h1','',page.titel),q('p','lead',page.intro))))}
 function showOffers(C,isHome){
  const cards=q('div','offer-grid');
  C.aanbod.forEach(s=>{
@@ -83,12 +82,12 @@ async function boot(){
   const visuals=add(q('div','hero-visuals'),C.hero.map((e,i)=>photo(e,'hero-image hero-'+i)));
   main.append(sec('hero',wrap(add(q('div','hero-grid'),copy,visuals))),sec('intro-strip',wrap(q('p','',page.tekst))),showOffers(C,true));
   main.append(sec('about-preview',wrap(add(q('div','about-grid'),photo(C.over,'about-photo'),add(q('div','about-copy'),q('h2','',C.over.titel),textBlock(C.over.tekst),link('over-adinda','Leer mij kennen','button outline'))))));
- }else if(page.slug==='portfolio'){main.append(pageIntro(page),gallery(C))}
- else if(page.slug==='fotoshoots'){main.append(pageIntro(page),showOffers(C,false),sec('story',wrap(textBlock(page.tekst))))}
+ }else if(page.slug==='portfolio'){main.append(pageIntro(C,page),gallery(C))}
+ else if(page.slug==='fotoshoots'){main.append(pageIntro(C,page),showOffers(C,false),sec('story',wrap(textBlock(page.tekst))))}
  else if(page.slug==='over-adinda'){
-  main.append(pageIntro(page),sec('about-page',wrap(add(q('div','about-grid'),photo({...C.over,foto:page.foto||C.over.foto,alt:page.alt||C.over.alt},'about-photo'),add(q('div','about-copy'),q('h2','',page.sectietitel),textBlock(page.tekst),link('portfolio','Bekijk mijn werk','button'))))));
- }else if(page.slug==='contact'){main.append(pageIntro(page),contact(C,page))}
- if(page.slug!=='contact')main.append(sec('callout',flower(),wrap(add(q('div','callout-inner'),add(q('div'),q('h2','',C.kennismaken.titel),q('p','',C.kennismaken.tekst)),link('contact',C.kennismaken.knop,'button light-button')))));
+  main.append(pageIntro(C,page),sec('about-page',wrap(add(q('div','about-grid'),photo({...C.over,foto:page.foto||C.over.foto,alt:page.alt||C.over.alt},'about-photo'),add(q('div','about-copy'),q('h2','',page.sectietitel),textBlock(page.tekst),link('portfolio','Bekijk mijn werk','button'))))));
+ }else if(page.slug==='contact'){main.append(pageIntro(C,page),contact(C,page))}
+ if(page.slug!=='contact')main.append(sec('callout',wrap(add(q('div','callout-inner'),add(q('div'),q('h2','',C.kennismaken.titel),q('p','',C.kennismaken.tekst)),link('contact',C.kennismaken.knop,'button light-button')))));
  const footer=document.querySelector('#footer');
  footer.replaceChildren(wrap(add(q('div','footer-main'),logo(C),add(q('div','footer-links'),C.paginas.map(p=>link(p.slug,p.menu))),instagram(C)),add(q('div','footer-bottom'),q('span','','© '+new Date().getFullYear()+' '+C.naam),C.prototype?q('span','','Websiteconcept · Tijdelijke beelden uit Instagram'):null)));
  if(location.hash){let t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
