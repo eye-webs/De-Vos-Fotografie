@@ -29,7 +29,7 @@ const logo=C=>{const a=link('home','','brand');a.setAttribute('aria-label',C.naa
 };
 const flower=()=>{let f=crop('images/visitekaartje.webp','105,116,467,444,1536,1016','','flower');f.setAttribute('aria-hidden','true');return f};
 const sectionHead=(title,body)=>add(q('div','section-heading'),q('h2','',title),body?q('p','',body):null);
-const instagram=C=>C.instagram&&/^https?:\/\//i.test(C.instagram)?Object.assign(q('a','insta-link','Instagram ↗'),{href:C.instagram,target:'_blank',rel:'noopener noreferrer'}):null;
+const instagram=C=>C.prototype?q('span','insta-link','Instagram (voorbeeld)'):C.instagram&&/^https?:\/\//i.test(C.instagram)?Object.assign(q('a','insta-link','Instagram ↗'),{href:C.instagram,target:'_blank',rel:'noopener noreferrer'}):null;
 function header(C,page){
  const nav=q('nav','nav');nav.setAttribute('aria-label','Hoofdnavigatie');
  const menu=q('div','menu');menu.id='menu';
@@ -66,12 +66,12 @@ function gallery(C){
 function contact(C,page){
  const form=q('form','contact-form');
  const field=(title,type,id,required)=>{const f=q('div','field'),l=q('label','',title),input=q(type==='textarea'?'textarea':'input');l.htmlFor=id;if(type!=='textarea')input.type=type;input.id=id;input.name=id;input.required=required;if(type==='textarea')input.rows=5;return add(f,l,input)};
- const email=C.email?.trim();let s=q('select');s.name=s.id='onderwerp';[['','Maak een keuze'],...C.aanbod.map(x=>[x.titel,x.titel]),['Anders','Iets anders']].forEach(([v,t])=>s.append(Object.assign(q('option','',t),{value:v})));let l=q('label','','Waar gaat je vraag over?');l.htmlFor='onderwerp';
+ const email=C.prototype?'':C.email?.trim();let s=q('select');s.name=s.id='onderwerp';[['','Maak een keuze'],...C.aanbod.map(x=>[x.titel,x.titel]),['Anders','Iets anders']].forEach(([v,t])=>s.append(Object.assign(q('option','',t),{value:v})));let l=q('label','','Waar gaat je vraag over?');l.htmlFor='onderwerp';
  let status=q('p','form-status');status.setAttribute('role','status');
- const button=q('button','button',email?'Open bericht in e-mail':'Kopieer mijn bericht');button.type='submit';
+ const button=q('button','button',C.prototype?'Verstuur bericht':email?'Open bericht in e-mail':'Kopieer mijn bericht');button.type='submit';
  form.append(field('Je naam','text','naam',true),field('Je e-mailadres','email','email',true),add(q('div','field'),l,s),field('Je bericht','textarea','bericht',true),button,status);
- form.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(form);const subject=d.get('onderwerp')||'Vraag over een fotoshoot';const message='Naam: '+d.get('naam')+'\nE-mailadres: '+d.get('email')+'\n\n'+d.get('bericht');if(email){location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);status.textContent='Verstuur je bericht in je e-mailprogramma.'}else{try{await navigator.clipboard.writeText('Onderwerp: '+subject+'\n\n'+message);status.textContent='Het bericht is gekopieerd. Er is niets verstuurd.'}catch{status.textContent='Kopiëren is niet gelukt. Selecteer de tekst en kopieer deze zelf.'}}});
- const info=add(q('div','contact-copy'),q('h2','','Ik hoor graag van je!'),textBlock(page.tekst),email?Object.assign(q('a','text-link',email),{href:'mailto:'+email}):null,instagram(C),!email?q('p','note','Voorbeeldformulier: er is nog geen e-mailadres gekoppeld. Je kunt je bericht wel kopiëren en via Instagram sturen.'):null);
+ form.addEventListener('submit',async e=>{e.preventDefault();if(C.prototype){status.textContent='Dit is een showmodel. Je bericht is niet verzonden of opgeslagen.';return;}const d=new FormData(form);const subject=d.get('onderwerp')||'Vraag over een fotoshoot';const message='Naam: '+d.get('naam')+'\nE-mailadres: '+d.get('email')+'\n\n'+d.get('bericht');if(email){location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);status.textContent='Verstuur je bericht in je e-mailprogramma.'}else{try{await navigator.clipboard.writeText('Onderwerp: '+subject+'\n\n'+message);status.textContent='Het bericht is gekopieerd. Er is niets verstuurd.'}catch{status.textContent='Kopiëren is niet gelukt. Selecteer de tekst en kopieer deze zelf.'}}});
+ const info=add(q('div','contact-copy'),q('h2','','Ik hoor graag van je!'),textBlock(page.tekst),email?Object.assign(q('a','text-link',email),{href:'mailto:'+email}):null,instagram(C),C.prototype?q('p','note','Voorbeeldformulier: er zijn nog geen echte contactgegevens gekoppeld. Er wordt niets verzonden of opgeslagen.'):!email?q('p','note','Er is nog geen e-mailadres gekoppeld.'):null);
  return sec('contact-section',wrap(add(q('div','contact-grid'),info,form)))
 }
 async function boot(){
